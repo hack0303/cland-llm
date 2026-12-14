@@ -4,6 +4,12 @@ description: record your changes
 
 # Changelog
 
+## 20261214
+
+### Changes
+- 协议垫片/工具参数（Gitea `base/cland-crawler#1339`）：`inference/gemma/tool_args.py` 新增结构化解析器，替掉 `gemma4.py` 里「正则把 `<|"|>` 换成 `"` + 全局给 `word:` 补引号 + 只补 `{` 不补 `}`」的三步清洗。旧实现不转义值里的 `"`、把值内部的 `try:`/`else:` 当 key 改写、还把模型自写的 JSON 风格 `{{...}}` 少补一个 `}`；实测 ablation 11 个 session **argumentsError 31/124 = 25%**（bash 21 / edit 10），源码含引号/反斜杠时必挂。新实现按 DSL 词法扫（值原样取出、结束分隔符用「后面必须是 `,}]`」判定、歧义回溯），严格解析失败才走宽松兼容层（缺外层 `}`/反引号分隔/外层提前闭合，逐项打日志），仍失败则**原文回传**让客户端报错——截断参数绝不补全。工具调用抽取也从 `\{(.*?)\}` 改成花括号配对扫（截断的调用不再被整段吞成正文）。修后同一批样本：严格 28/31 + 宽松 1/31 = **29/31 可解析**，0/31 丢内容、31/31 逐字节来自原文；余 2 条是模型自己把结构写坏（反引号当分隔符 / 参数尾巴里自导自演工具结果），解析器选择**明确报错**而不是猜。真仓回归（#1181 A 路夹具 `cron-failures-stats`）：toolCalls=12 · argumentsError=1（8%），该 1 条是模型输出被 4096 token 截断（Unterminated string），属预算层不是解析层。单测 `inference/gemma/test_tool_args.py`（22 条，含截断负控）、复算脚本 `inference/gemma/audit_tool_args.py --selftest`
+- 随附：`inference/gemma/gemma4.py` 启动参数 `http="h11"`（改前已在工作树、已在跑）——httptools 遇 `Upgrade: h2c` 会丢请求体
+
 ## 20261018
 
 ### Changes

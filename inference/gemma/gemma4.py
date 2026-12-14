@@ -16,6 +16,8 @@ os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
 
 from llama_cpp import Llama
 
+from tool_args import ArgsParseError, parse_tool_arguments_ex, split_tool_calls
+
 # --- 0. 单模型垫片（single-model shim）的契约常量 ---
 # 本进程只加载下面这一个 GGUF，没有多模型路由能力。OpenAI 客户端都会带 model 字段，
 # 历史调用方用过 gemma4 / gemma-4 / gemma-4-26b 等别名 ⇒ 全部映射到本进程唯一模型。
@@ -67,18 +69,39 @@ llm = Llama(
 
 # --- 2. 协议转换层（引擎不做 Gemma DSL -> OpenAI JSON 的解析，这里补上） ---
 
-def normalize_tool_args(args_raw: str) -> str:
-    """将 DSL 格式 (key:value) 转化为标准 JSON"""
-    clean = args_raw.replace('<|"|>', '"').replace('<|""|>', '"')
-    # 匹配 key:value
-    clean = re.sub(r'(?<!")(\b\w+\b)(?=\s*:)', r'"\1"', clean)
-    clean = clean.strip()
-    if not clean.startswith('{'): clean = "{" + clean + "}"
-    clean = re.sub(r',\s*}', '}', clean)
-    return clean
+def normalize_tool_args(args_raw: str, req: str = "") -> str:
+    """DSL/半 JSON 工具参数 -> OpenAI `arguments` 字段（合法 JSON 字符串）。
+
+    改前（#1339）：这里是三步正则——把分隔符 `<|"|>` 换成 `"`、给裸 key 补引号、
+    缺 `{` 补 `{`。它既不转义值里的 `"`、又把值内部的 `word:` 当 key 改写、
+    还只补 `{` 不补 `}`；实测 31/124 = 25% 的工具调用因此不是合法 JSON
+    （bash 21 / edit 10），源码含引号/反斜杠时必挂。
+
+    现在两条路：
+      1) 严格解析（原生 DSL / 模型自己写的 JSON 都吃）—— 成功后 `json.dumps` 出合法 JSON；
+      2) 严格失败时用**宽松**兼容层（只面对被旧垫片洗过的历史形态：缺外层 `}`、
+         反引号当分隔符、外层括号提前闭合），用了哪种宽松都会打日志，不静默；
+      3) 两条都失败 ⇒ **原样回传**原文，让客户端按非法 JSON 报错并把原文回给模型。
+         截断的参数绝不补全（#1339 关闭条件 2）。
+    """
+    err: Optional[ArgsParseError] = None
+    for lenient in (False, True):
+        try:
+            obj, info = parse_tool_arguments_ex(args_raw, lenient=lenient)
+        except ArgsParseError as e:
+            err = e
+            continue
+        used = [k for k, v in info.items() if v]
+        if used or lenient:
+            print(f"[args-parse]{req} {'lenient' if lenient else 'strict'} "
+                  f"len={len(args_raw)} 宽松项={used or '-'}", flush=True)
+        return json.dumps(obj, ensure_ascii=False)
+    print(f"[args-parse]{req} FAIL reason={err.reason} pos={err.pos} len={len(args_raw)} "
+          f"detail={err.detail}", flush=True)
+    return args_raw
 
 
-def parse_gemma_content(content: str) -> Tuple[str, List[Dict], str]:
+def parse_gemma_content(content: str, req: str = "") -> Tuple[str, List[Dict], str]:
     """把 Gemma 原生 DSL 文本拆成 (thought, tool_calls, clean_text)"""
     # 提取思考内容 <|channel>thought...<channel|>
     thought = ""
@@ -86,24 +109,28 @@ def parse_gemma_content(content: str) -> Tuple[str, List[Dict], str]:
     if thought_match:
         thought = thought_match.group(1).strip()
 
-    # 提取工具调用 <|tool_call>call:name{args}<tool_call|>
+    # 提取工具调用：按花括号配对扫（不再用 `\{(.*?)\}`——它会把模型自己写的
+    # JSON 风格 `{{...}}` 的外层吃掉，也会把截断的调用整段丢弃）
     tool_calls = []
-    tool_pattern = r"<\|tool_call>call:([\w\-]+)\{(.*?)\}<tool_call\|>"
-    for i, match in enumerate(re.finditer(tool_pattern, content, re.DOTALL)):
-        method_name = match.group(1)
-        args_raw = match.group(2)
+    spans: List[Tuple[int, int]] = []
+    for i, call in enumerate(split_tool_calls(content)):
+        name, args_raw = call["name"], call["args_raw"]
+        if not call["complete"]:
+            print(f"[args-parse]{req} TRUNCATED tool={name} len={len(args_raw)} "
+                  f"（花括号未闭合，参数按原文回传）", flush=True)
         tool_calls.append({
-            "id": f"call_{i}_{method_name}",
+            "id": f"call_{i}_{name}",
             "type": "function",
-            "function": {
-                "name": method_name,
-                "arguments": normalize_tool_args(args_raw),
-            },
+            "function": {"name": name, "arguments": normalize_tool_args(args_raw, req)},
         })
+        spans.append((call["start"], call["end"]))
 
-    # 清洗正文：去掉 thought / tool_call / 边界标签
+    # 清洗正文：去掉 thought / tool_call 片段 / 边界标签
     clean = re.sub(r"<\|channel>thought.*?(?:<channel\|>|$)", "", content, flags=re.DOTALL)
+    for s, e in reversed(spans):
+        clean = clean[:s] + clean[e:]
     clean = re.sub(r"<\|tool_call>.*?<tool_call\|>", "", clean, flags=re.DOTALL)
+    clean = re.sub(r"<\|tool_call>.*$", "", clean, flags=re.DOTALL)
     clean = re.sub(r"<\|tool_response>.*?(?:<tool_response\|>|$)", "", clean, flags=re.DOTALL)
     for tag in ["<|turn>", "<turn|>", "<bos>", "<eos>", "<|channel>", "<channel|>", "<|tool_response>", "<tool_response|>"]:
         clean = clean.replace(tag, "")
@@ -143,7 +170,6 @@ app = FastAPI(title="Gemma-4 OpenAI Converter")
 
 _counter = itertools.count(1)
 
-TOOL_PATTERN = re.compile(r"<\|tool_call>call:([\w\-]+)\{(.*?)\}<tool_call\|>", re.DOTALL)
 THOUGHT_CLOSED = re.compile(r"<\|channel>thought\n?(.*?)\n?<channel\|>", re.DOTALL)
 
 
@@ -151,19 +177,22 @@ def sse(data: dict) -> str:
     return f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-def _make_tool_call(match: re.Match, idx: int) -> dict:
-    method_name = match.group(1)
+def _make_tool_call(call: Dict[str, Any], idx: int, req: str = "") -> dict:
+    name, args_raw = call["name"], call["args_raw"]
+    if not call.get("complete", True):
+        print(f"[args-parse]{req} TRUNCATED tool={name} len={len(args_raw)} "
+              f"（流式结束时花括号未闭合，参数按原文回传）", flush=True)
     return {
-        "id": f"call_{idx}_{method_name}",
+        "id": f"call_{idx}_{name}",
         "type": "function",
         "function": {
-            "name": method_name,
-            "arguments": normalize_tool_args(match.group(2)),
+            "name": name,
+            "arguments": normalize_tool_args(args_raw, req),
         },
     }
 
 
-async def stream_generator(kwargs: Dict[str, Any], chunk_meta: Dict[str, Any]):
+async def stream_generator(kwargs: Dict[str, Any], chunk_meta: Dict[str, Any], req: str = ""):
     """流式输出：缓冲跨 token 的 DSL，完整时转换；thought 转 reasoning_content；
     工具调用 DSL 一旦出现即暂停下发普通文本，防止标签泄漏，匹配后物理截断。
 
@@ -187,9 +216,9 @@ async def stream_generator(kwargs: Dict[str, Any], chunk_meta: Dict[str, Any]):
         buffer += token
 
         # 1) 完整工具调用 -> OpenAI tool_calls delta，物理截断
-        m = TOOL_PATTERN.search(buffer)
-        if m:
-            tc = _make_tool_call(m, tool_idx)
+        calls = split_tool_calls(buffer)
+        if calls and calls[0]["complete"]:
+            tc = _make_tool_call(calls[0], tool_idx, req)
             tool_idx += 1
             yield frame({"choices": [{"delta": {"content": None, "tool_calls": [tc]},
                                    "finish_reason": "tool_calls"}]})
@@ -220,7 +249,17 @@ async def stream_generator(kwargs: Dict[str, Any], chunk_meta: Dict[str, Any]):
                                    "finish_reason": None}]})
         buffer = buffer[safe_len:]
 
-    # 收尾：剩余无标签文本 + stop
+    # 收尾：流结束时还停在工具调用里 ⇒ 参数被截断，也要作为 tool_call 发出去
+    # （让参数层明确报错；吞成正文等于静默失败，见 #1339 关闭条件 2）
+    tail_calls = split_tool_calls(buffer)
+    if tail_calls:
+        tc = _make_tool_call(tail_calls[0], tool_idx, req)
+        yield frame({"choices": [{"delta": {"content": None, "tool_calls": [tc]},
+                               "finish_reason": "tool_calls"}]})
+        yield "data: [DONE]\n\n"
+        return
+
+    # 剩余无标签文本 + stop
     clean = buffer.replace("<|channel>", "").replace("<channel|>", "").strip()
     if clean:
         yield frame({"choices": [{"delta": {"content": clean}, "finish_reason": None}]})
@@ -274,7 +313,7 @@ async def chat_endpoint(request: Request):
             "created": int(time.time()),
             "model": SERVED_MODEL_ID,
         }
-        return StreamingResponse(stream_generator(kwargs, chunk_meta),
+        return StreamingResponse(stream_generator(kwargs, chunk_meta, f"#{_req_id}"),
                                  media_type="text/event-stream")
 
     r = llm.create_chat_completion(**kwargs)
@@ -282,10 +321,16 @@ async def chat_endpoint(request: Request):
           f"p={r.get('usage',{}).get('prompt_tokens')} c={r.get('usage',{}).get('completion_tokens')}", flush=True)
 
     content = r["choices"][0]["message"].get("content") or ""
-    thought, tool_calls, clean = parse_gemma_content(content)
+    thought, tool_calls, clean = parse_gemma_content(content, f"#{_req_id}")
     return to_openai_response(r, thought, tool_calls, clean)
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=10303)
+    # http="h11"：httptools 解析器在遇到 `Upgrade: h2c`（明文 HTTP/2 升级，Reactor Netty/AgentScope 会发）
+    # 时会丢请求体 ⇒ 端点收到空 body ⇒ JSONDecodeError → 500。
+    # 实测对照（同一 app、同一 body）：
+    #   httptools + Upgrade:h2c → body 为空
+    #   h11      + Upgrade:h2c → body 完整
+    # 本服务是「本机小请求 + 流式」，h11 的解析开销可忽略。
+    uvicorn.run(app, host="0.0.0.0", port=10303, http="h11")
