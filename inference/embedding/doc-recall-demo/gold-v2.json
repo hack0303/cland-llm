@@ -1,0 +1,550 @@
+{
+  "version": 2,
+  "created_at": "2026-12-19",
+  "method": "llm_local_gemma4_from_content_without_title",
+  "corpus": "docs/wiki/base docs/wiki/software docs/wiki/protocol *.md（174 篇；清理重复/占位后）",
+  "questions": [
+    {
+      "id": 1,
+      "q": "如何利用AI实现个人财富的规模化增长？",
+      "target": "docs/wiki/base/AI时代赚钱的第一性原理：从“过程导向”到“意图驱动”.md"
+    },
+    {
+      "id": 2,
+      "q": "为什么公司各部门之间信息不互通，效率很低？",
+      "target": "docs/wiki/base/silos/知识孤岛效应（Knowledge Silos）/知识孤岛效应（Knowledge Silos）.md"
+    },
+    {
+      "id": 3,
+      "q": "写技术文档时总怕逻辑不全怎么办？",
+      "target": "docs/wiki/base/write/技术文档系统化思维指南.md"
+    },
+    {
+      "id": 4,
+      "q": "如何实现业务流量在多台服务器间的横向扩容？",
+      "target": "docs/wiki/base/一人公司.md"
+    },
+    {
+      "id": 5,
+      "q": "如何平衡搜索学习与刷信息流的关系？",
+      "target": "docs/wiki/base/信息获取指南：主动获取与被动获取.md"
+    },
+    {
+      "id": 6,
+      "q": "如何利用AI引导自己进行深度思考？",
+      "target": "docs/wiki/base/发现问题与深度思考：追问式提示词规范指南.md"
+    },
+    {
+      "id": 7,
+      "q": "如何通过实践和反馈快速掌握一项新技能？",
+      "target": "docs/wiki/base/技术学习飞轮.md"
+    },
+    {
+      "id": 8,
+      "q": "如何把底层逻辑应用到日常工作和理财中？",
+      "target": "docs/wiki/base/第一性原理落地实践规范.md"
+    },
+    {
+      "id": 9,
+      "q": "如何通过科学的方法提高工作效率？",
+      "target": "docs/wiki/base/高效任务执行方法论与标准指南.md"
+    },
+    {
+      "id": 10,
+      "q": "接口返回的状态码是如何构成的？",
+      "target": "docs/wiki/protocol/http/HTTP 消息体标准定义.md"
+    },
+    {
+      "id": 11,
+      "q": "前后端数据交互的字段格式要求是什么？",
+      "target": "docs/wiki/protocol/json/JSON 消息结构规范 (JSON Message Structure Specification).md"
+    },
+    {
+      "id": 12,
+      "q": "SMTP登录时如何构造Base64编码的认证数据？",
+      "target": "docs/wiki/protocol/smtp/AUTH PLAIN.md"
+    },
+    {
+      "id": 13,
+      "q": "邮件里怎么设置显示的姓名和邮箱地址？",
+      "target": "docs/wiki/protocol/smtp/报文头字段定义规范.md"
+    },
+    {
+      "id": 14,
+      "q": "Flask转发SSE数据时格式怎么写才规范？",
+      "target": "docs/wiki/protocol/sse/流式响应转发技术文档.md"
+    },
+    {
+      "id": 15,
+      "q": "帮我检查电商代码性能隐患的提示词该怎么写？",
+      "target": "docs/wiki/software/AI/PROMPT/5元组架构 Agent 提示词模板.md"
+    },
+    {
+      "id": 16,
+      "q": "如何落地测试驱动开发并保证质量？",
+      "target": "docs/wiki/software/AI/PROMPT/AI-CODING/TDD 落地 checklist.md"
+    },
+    {
+      "id": 17,
+      "q": "如何按照整洁架构设计并实现业务功能？",
+      "target": "docs/wiki/software/AI/PROMPT/AI-CODING/代码设计与开发提示词.md"
+    },
+    {
+      "id": 18,
+      "q": "如何通过编写失败的用例来指导代码设计？",
+      "target": "docs/wiki/software/AI/PROMPT/AI-CODING/测试驱动开发 (TDD) 落地实践指南.md"
+    },
+    {
+      "id": 19,
+      "q": "如何用代码实现多步骤的AI工作流？",
+      "target": "docs/wiki/software/AI/PROMPT/dspy/DSPy 复杂任务编程：完整实战指南（从基础到高阶）.md"
+    },
+    {
+      "id": 20,
+      "q": "DSPy是怎么通过算法自动改进任务执行效果的？",
+      "target": "docs/wiki/software/AI/PROMPT/dspy/DSPy原理.md"
+    },
+    {
+      "id": 21,
+      "q": "如何实现提示词的自动化优化与迭代？",
+      "target": "docs/wiki/software/AI/PROMPT/dspy/从“炼丹”到“编程”：DSPy 开启的机器学习新范式.md"
+    },
+    {
+      "id": 22,
+      "q": "怎么写出更有深度的书评指令？",
+      "target": "docs/wiki/software/AI/PROMPT/读书笔记/README.md"
+    },
+    {
+      "id": 23,
+      "q": "如何让AI在执行任务时具备自我纠错能力？",
+      "target": "docs/wiki/software/AI/agent/Agent 元思考架构设计指南.md"
+    },
+    {
+      "id": 24,
+      "q": "最近有哪些关于智能体协作和协议的新进展？",
+      "target": "docs/wiki/software/AI/agent/Agent架构领域的关键动态时序梳理.md"
+    },
+    {
+      "id": 25,
+      "q": "代码检索和长文档处理选哪种向量模型更好？",
+      "target": "docs/wiki/software/AI/agent/FAQ/为什么套娃技术普及后，BGE-M3 依然不可替代？.md"
+    },
+    {
+      "id": 26,
+      "q": "如何通过微调和检索技术提升大模型的表现？",
+      "target": "docs/wiki/software/AI/agent/LLM 及 AGI 应用技术路线图与最佳实践.md"
+    },
+    {
+      "id": 27,
+      "q": "ReAct、ToT、Reflexion 这几篇代表工作分别解决什么问题？",
+      "target": "docs/wiki/software/AI/agent/paper/姚顺雨团队核心AI论文整理（ReAct_ToT_Reflexion）.md"
+    },
+    {
+      "id": 28,
+      "q": "如何根据任务复杂度选择合适的智能体架构？",
+      "target": "docs/wiki/software/AI/agent/langchain/设计模式.md"
+    },
+    {
+      "id": 29,
+      "q": "AI技术是如何一步步演进到现在的？",
+      "target": "docs/wiki/software/AI/agent/llm/LLM 发展史：关键奠基论文时间线.md"
+    },
+    {
+      "id": 30,
+      "q": "如何通过外部工具解决大模型自我纠错失效的问题？",
+      "target": "docs/wiki/software/AI/agent/paper/01 reflection/CRITIC 原始论文细节清单.md"
+    },
+    {
+      "id": 31,
+      "q": "如何利用外部工具提升大模型的准确性？",
+      "target": "docs/wiki/software/AI/agent/paper/01 reflection/CRITIC 框架落地实践操作指南.md"
+    },
+    {
+      "id": 32,
+      "q": "如何通过分离逻辑与数据来提升工具调用的效率？",
+      "target": "docs/wiki/software/AI/agent/paper/02 tools/《Efficient Tool Use with Chain-of-Abstraction Reasoning》/README.md"
+    },
+    {
+      "id": 33,
+      "q": "如何通过给模型提供推理步骤来提高回答准确度？",
+      "target": "docs/wiki/software/AI/agent/paper/03 plan/Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》/Chain-of-Thought (CoT) 提示工程化模板（可直接复用）.md"
+    },
+    {
+      "id": 34,
+      "q": "少样本思维链提示为什么能提升大模型的复杂推理能力？",
+      "target": "docs/wiki/software/AI/agent/paper/03 plan/Chain-of-Thought Prompting Elicits Reasoning in Large Language Models》/深度分析.md"
+    },
+    {
+      "id": 35,
+      "q": "如何通过复盘和记忆提升AI执行任务的成功率？",
+      "target": "docs/wiki/software/AI/agent/paper/03 plan/Understanding the planning of LLM agents：A survey/README.md"
+    },
+    {
+      "id": 36,
+      "q": "如何让多个AI像真实公司一样协作写代码？",
+      "target": "docs/wiki/software/AI/agent/paper/04 Multi-Agent Collaboration/README.md"
+    },
+    {
+      "id": 37,
+      "q": "哪里可以找到最新的AI研究论文和代码？",
+      "target": "docs/wiki/software/AI/agent/paper/README.md"
+    },
+    {
+      "id": 38,
+      "q": "如何通过文字反馈让大模型实现自我改进？",
+      "target": "docs/wiki/software/AI/agent/paper/Reflexion 框架 脑图+ASCII时序流程图.md"
+    },
+    {
+      "id": 39,
+      "q": "有哪些适合在低配硬件或嵌入式设备运行的AI工具？",
+      "target": "docs/wiki/software/AI/agent/product/OpenClaw生态及相关开源项目整理.md"
+    },
+    {
+      "id": 40,
+      "q": "如何利用缩减维度的向量实现高效检索？",
+      "target": "docs/wiki/software/AI/embedding/Matryoshka Embeddings（俄罗斯套娃嵌入）深度解析.md"
+    },
+    {
+      "id": 41,
+      "q": "如何搭建一套高效的文档知识库检索系统？",
+      "target": "docs/wiki/software/AI/embedding/语义检索落地方案.md"
+    },
+    {
+      "id": 42,
+      "q": "P40显卡想用int8缓存且开长上下文该怎么装？",
+      "target": "docs/wiki/software/AI/llm/models/FAQ/P40 显卡运行 gemma-4-26B + 128K 上下文完整操作指南.md"
+    },
+    {
+      "id": 43,
+      "q": "为什么Google要用新语法取代传统的JSON格式？",
+      "target": "docs/wiki/software/AI/llm/models/Gemma DSL/Gemma DSL 深度解析.md"
+    },
+    {
+      "id": 44,
+      "q": "国内下载大模型怎么不用翻墙也能满速？",
+      "target": "docs/wiki/software/AI/llm/models/model_download.md"
+    },
+    {
+      "id": 45,
+      "q": "强制输出格式和普通工具调用有什么区别？",
+      "target": "docs/wiki/software/AI/llm/structure/结构化输出 (Structured Output) vs 普通函数调用 (Function Calling).md"
+    },
+    {
+      "id": 46,
+      "q": "用汉字写出大数字做除法，AI会算错吗？",
+      "target": "docs/wiki/software/AI/llm/test/AI 性能测试报告：豆包实例分析.md"
+    },
+    {
+      "id": 47,
+      "q": "如何判断AI是在真思考还是在靠代码作弊？",
+      "target": "docs/wiki/software/AI/llm/test/AI 认知边界评估框架.md"
+    },
+    {
+      "id": 48,
+      "q": "怎么用LoRA对代码大模型进行指令微调？",
+      "target": "docs/wiki/software/AI/llm/training/02 SFT.md"
+    },
+    {
+      "id": 49,
+      "q": "怎么用最简单的代码测试模型微调是否生效？",
+      "target": "docs/wiki/software/AI/llm/training/LoRA/README.md"
+    },
+    {
+      "id": 50,
+      "q": "监督微调和强化学习在训练目标上有啥区别？",
+      "target": "docs/wiki/software/AI/llm/training/总结.md"
+    },
+    {
+      "id": 51,
+      "q": "开发一个顶尖AI模型需要哪些硬件和步骤？",
+      "target": "docs/wiki/software/AI/llm/大语言模型（LLM）训练全流程指南.md"
+    },
+    {
+      "id": 52,
+      "q": "如何解决长文档总结和复杂表格解析的问题？",
+      "target": "docs/wiki/software/AI/rag/工业级RAG五大落地方案.md"
+    },
+    {
+      "id": 53,
+      "q": "如何在命令行里只运行指定的某个接口？",
+      "target": "docs/wiki/software/AI/skills/httpyac/SKILL.md"
+    },
+    {
+      "id": 54,
+      "q": "这个平台是怎么实现高效数据抓取的？",
+      "target": "docs/wiki/software/AI/tools/browser/lightpanda/README.md"
+    },
+    {
+      "id": 55,
+      "q": "这个远程过程调用协议的报文格式是怎样的？",
+      "target": "docs/wiki/software/AI/tools/mcp/JSON-RPC 2.0.md"
+    },
+    {
+      "id": 56,
+      "q": "用npx启动Redis连接服务时报错404怎么办？",
+      "target": "docs/wiki/software/AI/tools/mcp/npx MCP 开发测试文档（含报错排查）.md"
+    },
+    {
+      "id": 57,
+      "q": "黄仁勋如何看待AI产业的整体构成与发展逻辑？",
+      "target": "docs/wiki/software/AI/黄仁勋“五层蛋糕理论”完整解析文档.md"
+    },
+    {
+      "id": 58,
+      "q": "如何通过命令行连接并管理数据库？",
+      "target": "docs/wiki/software/DBA/DBA 操作手册 (PostgreSQL).md"
+    },
+    {
+      "id": 59,
+      "q": "数据库命名和索引该怎么写？",
+      "target": "docs/wiki/software/DBA/SQL规范手册(alpha).md"
+    },
+    {
+      "id": 60,
+      "q": "写技术文档目录时，SQL相关词汇怎么写才专业？",
+      "target": "docs/wiki/software/DBA/目录大小写规范原则.md"
+    },
+    {
+      "id": 61,
+      "q": "如何通过克隆现有对象来减少创建开销？",
+      "target": "docs/wiki/software/RD/GoF 23种核心设计模式汇总表.md"
+    },
+    {
+      "id": 62,
+      "q": "Java如何实现百万级高并发？",
+      "target": "docs/wiki/software/RD/JAVA/java21/Java 21 虚拟线程（Virtual Threads）深度解析.md"
+    },
+    {
+      "id": 63,
+      "q": "如何通过GitHub Actions把私有项目的JAR包发布到仓库？",
+      "target": "docs/wiki/software/RD/JAVA/maven/GitHub Actions + Maven Wrapper 发布包至GitHub Packages.md"
+    },
+    {
+      "id": 64,
+      "q": "如何用mvnw把私有项目的jar包传到仓库？",
+      "target": "docs/wiki/software/RD/JAVA/maven/GitHub Actions + Maven Wrapper 发布包至GitHub Packages（私有仓库落地文档）.md"
+    },
+    {
+      "id": 65,
+      "q": "Maven里有哪些常用的Java代码格式化插件？",
+      "target": "docs/wiki/software/RD/JAVA/maven/fmt/fmt对比.md"
+    },
+    {
+      "id": 66,
+      "q": "如何把项目里的Lombok注解转成原生Java代码？",
+      "target": "docs/wiki/software/RD/JAVA/maven/rewrite/迁移.md"
+    },
+    {
+      "id": 67,
+      "q": "怎么区分业务流程、业务规则和支撑逻辑？",
+      "target": "docs/wiki/software/RD/JAVA/quarkus/FAQ/「应用用例（UseCase）」「应用服务（Application Service）」和领域层的「领域服务（Domain Service）」三者的区别与联系.md"
+    },
+    {
+      "id": 68,
+      "q": "适配层可以直接引用基础设施层的代码吗？",
+      "target": "docs/wiki/software/RD/JAVA/quarkus/FAQ/反模式 vs 实际落地.md"
+    },
+    {
+      "id": 69,
+      "q": "如何在Quarkus中实现业务逻辑与框架解耦？",
+      "target": "docs/wiki/software/RD/JAVA/quarkus/Quarkus-项目目录结构.md"
+    },
+    {
+      "id": 70,
+      "q": "如何在Quarkus中自定义包含trace_id的日志格式？",
+      "target": "docs/wiki/software/RD/JAVA/quarkus/系统日志格式与规范.md"
+    },
+    {
+      "id": 71,
+      "q": "更新日志的版本标题和内容格式怎么写？",
+      "target": "docs/wiki/software/RD/OpenClaw 项目 Changelog.md 命名与编写规范.md"
+    },
+    {
+      "id": 72,
+      "q": "现在开发Python项目该用哪些主流工具？",
+      "target": "docs/wiki/software/RD/PYTHON/Python 项目工具链全指南.md"
+    },
+    {
+      "id": 73,
+      "q": "怎么解决不同项目对Python版本的要求冲突？",
+      "target": "docs/wiki/software/RD/PYTHON/Python管理工具.md"
+    },
+    {
+      "id": 74,
+      "q": "做数据分析和算法开发常用哪些工具？",
+      "target": "docs/wiki/software/RD/PYTHON/机器学习.md"
+    },
+    {
+      "id": 75,
+      "q": "Windows下编译Rust报错PDB符号溢出怎么办？",
+      "target": "docs/wiki/software/RD/RUST/FAQ/Rust 编译 LNK1318 (PDB LIMIT) 错误及构建优化指南.md"
+    },
+    {
+      "id": 76,
+      "q": "如何在Rust项目中配置全套代码安全与质量检查？",
+      "target": "docs/wiki/software/RD/RUST/Rust 项目全维度质量&安全扫描工作流.md"
+    },
+    {
+      "id": 77,
+      "q": "用了env_logger为什么能看到tracing的日志？",
+      "target": "docs/wiki/software/RD/RUST/logger/FAQ/tracing-log和env_logger兼容问题.md"
+    },
+    {
+      "id": 78,
+      "q": "如何在Rust中实现日志文件的自动滚动与清理？",
+      "target": "docs/wiki/software/RD/RUST/logger/方案2：微服务日志落地（log4rs 实现，生产级标准化）.md"
+    },
+    {
+      "id": 79,
+      "q": "如何在Rust中统一管理不同组件的异步初始化？",
+      "target": "docs/wiki/software/RD/RUST/教程/Rust 异步组件初始化实战教程.md"
+    },
+    {
+      "id": 80,
+      "q": "如何实现该Rust项目的自动化部署与容器化？",
+      "target": "docs/wiki/software/RD/RUST/项目说明.md"
+    },
+    {
+      "id": 81,
+      "q": "如何通过设计让代码在增加新功能时不需要改动旧逻辑？",
+      "target": "docs/wiki/software/RD/SOLID 原则：面向对象的核心设计哲学.md"
+    },
+    {
+      "id": 82,
+      "q": "如何快速搭建一个集成了AI流式输出的后台管理系统？",
+      "target": "docs/wiki/software/RD/TS/ai/TanStack.md"
+    },
+    {
+      "id": 83,
+      "q": "如何在不同系统上快速配置Zig开发环境？",
+      "target": "docs/wiki/software/RD/Zig/README.md"
+    },
+    {
+      "id": 84,
+      "q": "如何通过规范命名来体现设计意图？",
+      "target": "docs/wiki/software/RD/企业级代码设计与模式应用规范 (GoF 基于版).md"
+    },
+    {
+      "id": 85,
+      "q": "这个模块具体负责哪些业务逻辑？",
+      "target": "docs/wiki/software/RD/模块技术设计文档模板.md"
+    },
+    {
+      "id": 86,
+      "q": "如何规范编写项目的更新日志？",
+      "target": "docs/wiki/software/RD/通用项目 Changelog.md 命名与编写规范.md"
+    },
+    {
+      "id": 87,
+      "q": "发布时如何保证变更能独立执行并快速回滚？",
+      "target": "docs/wiki/software/RD/项目迭代发布（按 yyyyMMdd 日期维度）全流程规范与检查标准.md"
+    },
+    {
+      "id": 88,
+      "q": "如何在Linux上开启不影响性能的磁盘压缩？",
+      "target": "docs/wiki/software/SRE/Linux 文件系统透明压缩技术手册.md"
+    },
+    {
+      "id": 89,
+      "q": "部署第三方应用时目录该怎么规划？",
+      "target": "docs/wiki/software/SRE/Linux 自研服务部署路径规范.md"
+    },
+    {
+      "id": 90,
+      "q": "如何实现服务版本的平滑无缝切换？",
+      "target": "docs/wiki/software/SRE/SRE 部署脚本编写规范与最佳实践 (V2.0 - 路径规范对齐版).md"
+    },
+    {
+      "id": 91,
+      "q": "如何通过网关统一调用不同的大模型接口？",
+      "target": "docs/wiki/software/SRE/apisix/example/ai-proxy.md"
+    },
+    {
+      "id": 92,
+      "q": "如何在没有公网IP的情况下安全传文件？",
+      "target": "docs/wiki/software/SRE/croc/croc 技术调研报告 (SRE Standard).md"
+    },
+    {
+      "id": 93,
+      "q": "创建存储桶名称有什么格式要求？",
+      "target": "docs/wiki/software/SRE/file-storage/oss/阿里云OSS+CDN C端图片落地全指南（命名+分桶+访问+计费+FAQ）.md"
+    },
+    {
+      "id": 94,
+      "q": "如何给Kafka的消息队列起名才符合标准？",
+      "target": "docs/wiki/software/SRE/kafka/Kafka Topic 命名规范指南 (SRE 标准版).md"
+    },
+    {
+      "id": 95,
+      "q": "如何在线增加根目录的可用空间？",
+      "target": "docs/wiki/software/SRE/linux/Linux 根目录在线扩容操作手册.md"
+    },
+    {
+      "id": 96,
+      "q": "记录业务指标的日志格式有什么要求？",
+      "target": "docs/wiki/software/SRE/业务结构化日志规范 (biz.log).md"
+    },
+    {
+      "id": 97,
+      "q": "公司不同业务和管理后台的网址该怎么规划？",
+      "target": "docs/wiki/software/SRE/多业务入口域名命名规范.md"
+    },
+    {
+      "id": 98,
+      "q": "做技术选型时应该从哪些方面进行对比评估？",
+      "target": "docs/wiki/software/SRE/技术调研文档规范 (SRE Standard).md"
+    },
+    {
+      "id": 99,
+      "q": "程序崩溃时去哪里找堆栈信息？",
+      "target": "docs/wiki/software/SRE/系统日志格式与规范 (System Log Specification).md"
+    },
+    {
+      "id": 100,
+      "q": "上线新版本前需要检查哪些准备工作？",
+      "target": "docs/wiki/software/SRE/部署手册规范.md"
+    }
+  ],
+  "out_of_corpus": [
+    {
+      "id": "O1",
+      "q": "Kubernetes Operator 怎么部署？"
+    },
+    {
+      "id": "O2",
+      "q": "Terraform 状态文件怎么加锁？"
+    },
+    {
+      "id": "O3",
+      "q": "React Server Components 原理是什么？"
+    },
+    {
+      "id": "O4",
+      "q": "Elasticsearch 分片怎么规划？"
+    },
+    {
+      "id": "O5",
+      "q": "Redis Cluster 槽位迁移命令？"
+    },
+    {
+      "id": "O6",
+      "q": "GraphQL 订阅怎么实现？"
+    },
+    {
+      "id": "O7",
+      "q": "Nginx 四层代理怎么配置？"
+    },
+    {
+      "id": "O8",
+      "q": "Prometheus Alertmanager 告警怎么静默？"
+    },
+    {
+      "id": "O9",
+      "q": "Python 的 GIL 怎么绕过？"
+    },
+    {
+      "id": "O10",
+      "q": "Linux cgroup v2 内存限制怎么设？"
+    }
+  ]
+}
